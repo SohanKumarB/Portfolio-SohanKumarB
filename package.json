@@ -1,0 +1,16 @@
+{
+  "name": "sohan-kumar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test logic.test.mjs",
+    "lint": "node --check build.mjs && node --check server.mjs && node --check data.mjs && node --check logic.mjs && node --check logic.test.mjs && node --check portfolio.mjs"
+  },
+  "devDependencies": {}
+}

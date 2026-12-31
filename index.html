@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta
+      name="description"
+      content="Personal developer portfolio of Sohan Kumar B., Computer Science and Engineering student and aspiring software engineer in Bengaluru, India."
+    />
+    <meta property="og:title" content="sohan_kumar.dev — Sohan Kumar B." />
+    <meta
+      property="og:description"
+      content="Aspiring Software Engineer & CSE student exploring Java, AI/ML, web development, and systems."
+    />
+    <meta property="og:image" content="images/tcp-analyzer.jpg" />
+    <title>sohan_kumar.dev — Sohan Kumar B.</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62.5..125,100..900&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="portfolio.mjs"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a href="#home" class="brand" data-nav-link>
+        <img src="mark.svg" alt="" width="38" height="38" class="brand-mark" />
+        <span class="brand-wordmark">sohan_kumar.dev</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#about" data-nav-link>About</a>
+        <a href="#skills" data-nav-link>Skills</a>
+        <a href="#projects" data-nav-link>Projects</a>
+        <a href="#contact" data-nav-link>Contact</a>
+      </nav>
+
+      <div class="header-action">
+        <a href="#contact" class="btn-header" data-nav-link>Get In Touch</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <a href="#about" data-mobile-link>About</a>
+      <a href="#education" data-mobile-link>Education</a>
+      <a href="#skills" data-mobile-link>Skills</a>
+      <a href="#projects" data-mobile-link>Projects</a>
+      <a href="#interests" data-mobile-link>Interests</a>
+      <a href="#contact" data-mobile-link>Contact</a>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <noscript>
+        <div class="noscript-fallback">
+          <h1>Hi, I'm Sohan Kumar.</h1>
+          <p>Aspiring Software Engineer · Bengaluru, India. Turn on JavaScript to view the interactive portfolio.</p>
+        </div>
+      </noscript>
+    </main>
+
+    <div id="footer-slot"></div>
+
+    <dialog class="lightbox" aria-label="Project artwork viewer">
+      <div class="lightbox-top">
+        <span class="lightbox-title"></span>
+        <button type="button" class="lightbox-close" data-close>Close ×</button>
+      </div>
+      <div class="lightbox-media">
+        <img alt="" />
+      </div>
+      <div class="lightbox-bottom">
+        <button type="button" data-photo="-1" aria-label="Previous project image">←</button>
+        <span class="lightbox-caption" role="status"></span>
+        <button type="button" data-photo="1" aria-label="Next project image">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
