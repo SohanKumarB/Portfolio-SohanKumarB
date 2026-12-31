@@ -269,6 +269,33 @@ export const PROJECTS = [
       'Focused on practical usability and distraction-free navigation.',
     ],
   },
+  {
+    id: 'diabetes-risk',
+    title: 'Diabetes Risk Intelligence',
+    shortTitle: 'Diabetes Risk',
+    wordmark: 'DIABETES',
+    categories: ['ai', 'web'],
+    domain: 'AI & Healthcare Analytics',
+    description:
+      'An end-to-end healthcare data analytics and machine learning web application built on the CDC BRFSS 2015 Diabetes Health Indicators dataset, featuring interactive Plotly charts, 21-feature risk assessment, model evaluation, and PDF reports.',
+    technologies: ['Python', 'Flask', 'scikit-learn', 'Plotly', 'ReportLab', 'JavaScript'],
+    github: 'https://github.com/SohanKumarB/DATATHON_project-Diabetes_Risk_Intelligence',
+    liveUrl: 'https://diabetes-risk-intelligence.onrender.com',
+    image: 'images/diabetes-risk.jpg',
+    imageAlt:
+      'Minimalist editorial artwork on matte charcoal showing fine coral and ivory logistic probability curves over a subtle biometric grid.',
+    caption: 'BRFSS 2015 analytics, classification models, and Flask dashboard',
+    statement: 'Healthcare data turned into interactive risk insights.',
+    surface: '#f7f5ee',
+    color: '#141311',
+    overview:
+      'Explores three variants of the CDC BRFSS 2015 Diabetes Health Indicators dataset (578,052 total records) and pairs trained scikit-learn Logistic Regression pipelines with an interactive Flask dashboard, locally bundled Plotly visualizations, and on-demand ReportLab PDF reports.',
+    highlights: [
+      'Analyzed three BRFSS 2015 dataset variants with class distributions, BMI comparisons, and missing/duplicate checks.',
+      'Trained balanced StandardScaler and Logistic Regression pipelines across 21 health indicators with held-out macro metrics.',
+      'Built a responsive single-page Flask dashboard with Plotly charts, interactive risk prediction, and downloadable PDF reports.',
+    ],
+  },
 ]
 
 export const INTERESTS = [

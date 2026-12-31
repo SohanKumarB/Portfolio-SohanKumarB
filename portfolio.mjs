@@ -488,9 +488,18 @@ function renderCaseStudy(project) {
                 <dd>${escapeHtml(PROFILE.location)}</dd>
               </div>
             </dl>
-            <a href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer" class="case-cta">
-              ${ICONS.github} View on GitHub ${ICONS.arrowUpRight}
-            </a>
+            <div class="case-cta-row">
+              <a href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer" class="case-cta">
+                ${ICONS.github} View on GitHub ${ICONS.arrowUpRight}
+              </a>
+              ${
+                project.liveUrl
+                  ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="case-cta case-cta-outline">
+                      Live Demo ${ICONS.arrowUpRight}
+                    </a>`
+                  : ''
+              }
+            </div>
           </div>
         </section>
 

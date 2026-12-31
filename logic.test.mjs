@@ -24,7 +24,7 @@ test('data integrity matches Sohan Kumar B. brief with zero placeholder copy', (
   assert.equal(PROFILE.location, 'Bengaluru, India')
   assert.equal(PROFILE.education.institution, 'MVJ College of Engineering')
   assert.equal(PROFILE.education.period, '2024–2028')
-  assert.equal(PROJECTS.length, 6)
+  assert.equal(PROJECTS.length, 7)
   assert.equal(SKILL_CATEGORIES.length, 4)
   assert.equal(SOCIAL_LINKS.length, 4)
 
@@ -35,6 +35,7 @@ test('data integrity matches Sohan Kumar B. brief with zero placeholder copy', (
     'https://github.com/SohanKumarB/3D-Movie-Booking-System',
     'https://github.com/SohanKumarB/StudentManagementSystem',
     'https://github.com/SohanKumarB/MyTube',
+    'https://github.com/SohanKumarB/DATATHON_project-Diabetes_Risk_Intelligence',
   ]
   for (const url of requiredGithubUrls) {
     assert.ok(
@@ -54,10 +55,10 @@ test('MyTube does not invent unrequested technology tags', () => {
 })
 
 test('filterProjects filters accurately across multi-category projects', () => {
-  assert.equal(filterProjects(PROJECTS, 'all').length, 6)
+  assert.equal(filterProjects(PROJECTS, 'all').length, 7)
   assert.deepEqual(
     filterProjects(PROJECTS, 'ai').map((p) => p.id),
-    ['chest-xray'],
+    ['chest-xray', 'diabetes-risk'],
   )
   assert.deepEqual(
     filterProjects(PROJECTS, 'java').map((p) => p.id),
@@ -65,7 +66,7 @@ test('filterProjects filters accurately across multi-category projects', () => {
   )
   assert.deepEqual(
     filterProjects(PROJECTS, 'web').map((p) => p.id),
-    ['vybe', 'movie-booking', 'mytube'],
+    ['vybe', 'movie-booking', 'mytube', 'diabetes-risk'],
   )
   assert.equal(filterProjects(PROJECTS, 'unknown').length, 0)
 })

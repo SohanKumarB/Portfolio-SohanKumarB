@@ -1567,6 +1567,13 @@ button:hover .arrow-up-right {
   line-height: 1.45;
 }
 
+.case-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .case-cta {
   display: inline-flex;
   align-items: center;
@@ -1582,9 +1589,20 @@ button:hover .arrow-up-right {
   transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
 }
 
+.case-cta-outline {
+  background: transparent;
+  color: var(--color);
+  border: 1px solid color-mix(in srgb, var(--color) 42%, transparent);
+}
+
 .case-cta:hover {
   transform: translateY(-2px);
   opacity: 0.9;
+}
+
+.case-cta-outline:hover {
+  background: color-mix(in srgb, var(--color) 6%, transparent);
+  opacity: 1;
 }
 
 .case-next {
