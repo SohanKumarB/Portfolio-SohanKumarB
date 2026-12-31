@@ -586,26 +586,6 @@ button:hover .arrow-up-right {
   color: rgba(255, 255, 255, 0.8);
 }
 
-.portrait-hint {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.56);
-  max-width: 24ch;
-}
-
-.photo-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.photo-status {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--ink);
-  min-height: 1.25em;
-}
-
 .about-content {
   display: flex;
   flex-direction: column;

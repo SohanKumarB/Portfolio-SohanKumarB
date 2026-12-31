@@ -15,10 +15,8 @@ import {
   filterProjects,
   formatIstClock,
   padIndex,
-  validatePhotoFile,
 } from './logic.mjs'
 
-const PHOTO_STORAGE_KEY = 'sohan_portfolio_profile_photo_v1'
 const main = document.querySelector('main')
 const footerSlot = document.getElementById('footer-slot')
 const lightbox = document.querySelector('dialog.lightbox')
@@ -31,7 +29,6 @@ let revealObserver = null
 let activeFilter = 'all'
 let currentRoute = { page: 'home', projectId: null }
 let lightboxIndex = 0
-let savedPhotoDataUrl = loadSavedPhoto()
 
 const ICONS = {
   arrowUpRight:
@@ -43,28 +40,6 @@ const ICONS = {
   instagram:
     '<svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.84a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>',
   x: '<svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24H16.17l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>',
-}
-
-function loadSavedPhoto() {
-  try {
-    const value = localStorage.getItem(PHOTO_STORAGE_KEY)
-    return value && value.startsWith('data:image/') ? value : ''
-  } catch {
-    return ''
-  }
-}
-
-function savePhoto(dataUrl) {
-  try {
-    if (dataUrl) {
-      localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl)
-    } else {
-      localStorage.removeItem(PHOTO_STORAGE_KEY)
-    }
-    return true
-  } catch {
-    return false
-  }
 }
 
 function setDocumentTheme(surface = '#f7f5ee', color = '#141311') {
@@ -79,15 +54,13 @@ function setDocumentTheme(surface = '#f7f5ee', color = '#141311') {
 }
 
 function renderPortraitInner() {
-  const src = savedPhotoDataUrl || PROFILE.defaultPhoto
-  if (src) {
-    return `<img class="portrait-img" src="${escapeHtml(src)}" alt="Profile photograph of ${escapeHtml(PROFILE.fullName)}" />`
+  if (PROFILE.defaultPhoto) {
+    return `<img class="portrait-img" src="${escapeHtml(PROFILE.defaultPhoto)}" alt="Profile photograph of ${escapeHtml(PROFILE.fullName)}" />`
   }
   return `
     <div class="portrait-placeholder">
       <span class="portrait-monogram" aria-hidden="true">SK</span>
       <span class="portrait-label">${escapeHtml(PROFILE.fullName)}</span>
-      <span class="portrait-hint">Upload your photograph to personalize this space.</span>
     </div>
   `
 }
@@ -208,21 +181,6 @@ function renderHome() {
             <div class="portrait-frame" id="portrait-container">
               ${renderPortraitInner()}
             </div>
-            <div class="photo-actions">
-              <input type="file" id="photo-upload-input" accept="image/*" hidden aria-hidden="true" tabindex="-1" />
-              <button type="button" class="btn-outline" id="photo-upload-btn">
-                ${savedPhotoDataUrl || PROFILE.defaultPhoto ? 'Replace photo' : 'Upload photo'}
-              </button>
-              <button
-                type="button"
-                class="btn-outline"
-                id="photo-remove-btn"
-                ${savedPhotoDataUrl ? '' : 'hidden'}
-              >
-                Reset photo
-              </button>
-            </div>
-            <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
           </div>
 
           <div class="about-content">
@@ -585,88 +543,6 @@ function openLightbox(index) {
   if (!lightbox.open) lightbox.showModal()
 }
 
-function compressImageToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = () => reject(new Error('Could not read the selected image.'))
-    reader.onload = () => {
-      const img = new Image()
-      img.onerror = () => reject(new Error('The selected file is not a valid image.'))
-      img.onload = () => {
-        const maxSide = 800
-        let { width, height } = img
-        if (width > maxSide || height > maxSide) {
-          const scale = maxSide / Math.max(width, height)
-          width = Math.round(width * scale)
-          height = Math.round(height * scale)
-        }
-        const canvas = document.createElement('canvas')
-        canvas.width = width
-        canvas.height = height
-        const ctx = canvas.getContext('2d')
-        if (!ctx) {
-          resolve(String(reader.result))
-          return
-        }
-        ctx.drawImage(img, 0, 0, width, height)
-        resolve(canvas.toDataURL('image/jpeg', 0.86))
-      }
-      img.src = String(reader.result)
-    }
-    reader.readAsDataURL(file)
-  })
-}
-
-async function handlePhotoUpload(input) {
-  const statusEl = document.getElementById('photo-status')
-  const file = input.files?.[0]
-  const check = validatePhotoFile(file)
-  if (!check.valid) {
-    if (statusEl) statusEl.textContent = check.error
-    input.value = ''
-    return
-  }
-
-  try {
-    if (statusEl) statusEl.textContent = 'Saving photo...'
-    const dataUrl = await compressImageToDataUrl(file)
-    const ok = savePhoto(dataUrl)
-    savedPhotoDataUrl = dataUrl
-    const container = document.getElementById('portrait-container')
-    if (container) container.innerHTML = renderPortraitInner()
-    const removeBtn = document.getElementById('photo-remove-btn')
-    if (removeBtn) removeBtn.hidden = false
-    const uploadBtn = document.getElementById('photo-upload-btn')
-    if (uploadBtn) uploadBtn.textContent = 'Replace photo'
-    if (statusEl) {
-      statusEl.textContent = ok
-        ? 'Photo updated and saved locally in your browser.'
-        : 'Photo updated for this session (browser storage is full).'
-    }
-  } catch (err) {
-    if (statusEl) statusEl.textContent = err.message || 'Could not load image.'
-  } finally {
-    input.value = ''
-  }
-}
-
-function handlePhotoRemove() {
-  savedPhotoDataUrl = ''
-  savePhoto('')
-  const container = document.getElementById('portrait-container')
-  if (container) container.innerHTML = renderPortraitInner()
-  const removeBtn = document.getElementById('photo-remove-btn')
-  if (removeBtn) removeBtn.hidden = true
-  const uploadBtn = document.getElementById('photo-upload-btn')
-  if (uploadBtn) uploadBtn.textContent = PROFILE.defaultPhoto ? 'Replace photo' : 'Upload photo'
-  const statusEl = document.getElementById('photo-status')
-  if (statusEl) {
-    statusEl.textContent = PROFILE.defaultPhoto
-      ? 'Restored your default photograph.'
-      : 'Photo removed. Default monogram restored.'
-  }
-}
-
 function parseRoute(hash) {
   const raw = String(hash || '').replace(/^#/, '')
   if (raw.startsWith('case/')) {
@@ -885,16 +761,6 @@ document.addEventListener('click', (event) => {
     return
   }
 
-  if (event.target.closest('#photo-upload-btn')) {
-    document.getElementById('photo-upload-input')?.click()
-    return
-  }
-
-  if (event.target.closest('#photo-remove-btn')) {
-    handlePhotoRemove()
-    return
-  }
-
   const caseJumpBtn = event.target.closest('[data-case-jump]')
   if (caseJumpBtn) {
     const targetId = caseJumpBtn.dataset.caseJump
@@ -940,12 +806,6 @@ document.addEventListener('click', (event) => {
       history.pushState(null, '', targetHash)
     }
     renderRoute(true)
-  }
-})
-
-document.addEventListener('change', (event) => {
-  if (event.target && event.target.id === 'photo-upload-input') {
-    handlePhotoUpload(event.target)
   }
 })
 
