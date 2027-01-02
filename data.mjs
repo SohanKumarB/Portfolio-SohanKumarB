@@ -141,7 +141,7 @@ export const PROJECTS = [
     description:
       'A Java-based networking project designed to monitor TCP client-server communication, track connections and disconnections, and analyze message counts and data transfer through a dashboard.',
     technologies: ['Java', 'TCP/IP', 'Socket Programming', 'Java Swing'],
-    github: 'https://github.com/SohanKumarB/TCP-Communication-Analyzer',
+    github: 'https://github.com/SohanKumarB/CN-AAT-TCP-Client-Server-Communication-Monitoring-and-Analysis-System-',
     image: 'images/tcp-analyzer.jpg',
     imageAlt:
       'Isometric editorial artwork depicting glowing amber data packet trajectories between matte steel server monoliths.',
